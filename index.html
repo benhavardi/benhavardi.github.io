@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Ben Havardi – senior video editor. Digital &amp; branded content, lifestyle, narrative films and documentary.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%AC%3C/text%3E%3C/svg%3E">
+<title>Ben Havardi – Video creator and editor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --page:#F7EEFC; --head:#FFFFFF; --ink:#000000; --text:#777777; --body:#1E1A22; --nav:#B3A9A9; --hover:#6A1B9A;
+  --line:#E6D9EE; --brush:#A94FC9;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --page:#17121C; --head:#0E0A12; --ink:#F4EFF7; --text:#B3A9BC; --body:#E4DEEA; --nav:#8D8695; --hover:#D29BEE;
+    --line:#33293D; --brush:#C46BE3; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --page:#17121C; --head:#0E0A12; --ink:#F4EFF7; --text:#B3A9BC; --body:#E4DEEA; --nav:#8D8695; --hover:#D29BEE;
+  --line:#33293D; --brush:#C46BE3; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--page);color:var(--body);font-family:Jost,"Futura","Century Gothic","Trebuchet MS",sans-serif;font-size:18px;line-height:1.45}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--hover);outline-offset:3px}
+
+/* header */
+.site{max-width:1260px;margin:0 auto;background:var(--head);text-align:center;padding:30px 20px 24px}
+.brand{display:inline-block;text-decoration:none;color:var(--ink)}
+.brand h1{margin:0;font-weight:600;font-size:clamp(36px,5vw,50px);line-height:1}
+.brand svg{display:block;width:100%;height:12px;margin-top:2px;overflow:visible}
+.brand span{display:block;margin-top:6px;font-weight:400;font-size:clamp(18px,2.4vw,22px)}
+.site nav{max-width:880px;margin:20px auto 0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 34px}
+.site nav a{text-decoration:none;text-transform:uppercase;font-weight:400;font-size:15px;color:var(--nav);transition:color .2s}
+.site nav a:hover{color:var(--hover)}
+.site nav a[aria-current="page"]{color:var(--ink)}
+
+/* views */
+main{max-width:1260px;margin:0 auto;padding:44px 24px 20px}
+.view{display:none}
+.view.active{display:block;animation:fade .45s ease}
+.about.view{display:none}.about.view.active{display:grid}
+.stack.view{display:none}.stack.view.active{display:flex}
+iframe.vid{border:0;width:100%;display:block;background:#000}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.view.active{animation:none}}
+
+/* tiles (home + "you may also like") */
+.stack{max-width:830px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+.tile{position:relative;display:block;aspect-ratio:2.1/1;overflow:hidden;background:#111;color:#fff;text-decoration:none}
+.tile .im{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:filter .25s}
+.tile .im.ph{background:linear-gradient(135deg,#3A1B52,#1B1030)}
+.tile .ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;background:rgba(0,0,0,.42);opacity:0;transition:opacity .25s}
+.tile:hover .ov,.tile:focus-visible .ov{opacity:1}
+.tile:hover .im,.tile:focus-visible .im{filter:grayscale(1)}
+.ov b{font-weight:400;font-size:clamp(26px,3.6vw,40px);line-height:1.1}
+.ov small{margin-top:8px;font-size:13px;font-weight:300}
+.ymal{max-width:656px;margin:70px auto 0;text-align:center}
+.ymal h4{margin:0 0 30px;font-weight:400;font-size:20px;color:var(--ink)}
+.pair{display:grid;grid-template-columns:1fr 1fr}
+.pair .tile{aspect-ratio:328/174}
+.pair .ov b{font-size:clamp(20px,3.2vw,28px)}
+.pair .ov small{display:none}
+@media (hover:none){.ov{opacity:1;background:linear-gradient(transparent 45%,rgba(0,0,0,.7));justify-content:flex-end}.ov b{font-size:20px}.ov small{display:none}}
+
+/* category pages */
+.cat{max-width:656px;margin:0 auto}
+.cat h2{margin:0;text-align:center;color:var(--ink);font-weight:600;font-size:clamp(34px,5vw,48px);line-height:1.1}
+.cat .lede{margin:8px 0 46px;text-align:center;font-size:16px;color:var(--ink)}
+.proj{margin:0 0 56px}
+.proj h3{margin:0;color:var(--ink);font-weight:300;font-size:clamp(28px,4vw,38px);line-height:1.15}
+.proj .sub{margin:8px 0 0;font-size:16px;font-weight:500;color:var(--ink)}
+.proj .desc{margin:20px 0 18px;font-size:16px;font-weight:300;line-height:1.5}
+.btn{display:inline-block;padding:9px 20px;border-radius:999px;background:var(--ink);color:var(--page);text-decoration:none;font:700 13px Arial,Helvetica,sans-serif}
+.btn:hover{background:var(--hover);color:#fff}
+.vids{margin-top:24px;display:grid;gap:6px}
+.vids.two{grid-template-columns:.6fr 1fr;align-items:center}
+.vids.four{grid-template-columns:1fr 1fr}
+.vid{position:relative;display:block;aspect-ratio:16/9;background:linear-gradient(135deg,#2B2334,#0F0C14);text-decoration:none}
+.vid.v{aspect-ratio:9/16}
+.vid::before{content:"";position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:#fff}
+.vid::after{content:"";position:absolute;left:50%;top:50%;margin:-13px 0 0 -8px;border-style:solid;border-width:13px 0 13px 22px;border-color:transparent transparent transparent #000}
+.vid:hover::before{background:#EBD7F6}
+.vids.four .vid::before{transform:scale(.6)}.vids.four .vid::after{transform:scale(.6);margin:-13px 0 0 -10px}
+
+/* about */
+.about{max-width:1000px;margin:0 auto;grid-template-columns:1.4fr 1fr;gap:56px;align-items:start}
+.about p{margin:0 0 24px;font-size:22px;line-height:1.45;color:var(--text)}
+.about .reach{color:var(--ink);margin:0 0 4px}
+.about .reach a{text-decoration:none}
+.about .reach a:hover{color:var(--hover)}
+.about img{width:100%;max-width:484px;height:auto;display:block}
+.resume{text-align:center;padding:44px 0 0;grid-column:1/-1}
+.resume .btn{padding:13px 34px;font-size:15px}
+@media (max-width:780px){.about{grid-template-columns:1fr;gap:28px}.about p{font-size:19px}.vids.two{grid-template-columns:1fr}.vid.v{max-width:55%}}
+footer{text-align:center;padding:34px 20px 56px}
+.top{background:none;border:0;cursor:pointer;color:var(--text);font:400 13px Jost,sans-serif}
+</style>
+</head>
+<body>
+<header class="site" id="top">
+  <a class="brand" href="#home" id="logo">
+    <h1>BEN HAVARDI</h1>
+    <svg viewBox="0 0 340 12" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="gr" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="340" y2="0"><stop offset="0" style="stop-color:var(--brush);stop-opacity:.3"/><stop offset=".22" style="stop-color:var(--brush)"/><stop offset=".78" style="stop-color:var(--brush)"/><stop offset="1" style="stop-color:var(--brush);stop-opacity:.25"/></linearGradient></defs><path id="ul" d="M0 6 L340 6" fill="none" stroke="url(#gr)" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
+    <span>Video creator and editor</span>
+  </a>
+  <nav aria-label="Main">
+    <a href="#digital">Digital &amp; Branded</a>
+    <a href="#lifestyle">Lifestyle &amp; Culture</a>
+    <a href="#concept">Concept &amp; Editing Experiments</a>
+    <a href="#narrative">Narrative Films</a>
+    <a href="#documentary">Documentary</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="view stack" id="home" aria-label="Work"></section>
+
+<section class="view cat" id="digital">
+  <h2>Digital &amp; Branded</h2><p class="lede">(Content created for Reshet 13 Digital in partnership with various brands)</p>
+  <article class="proj"><h3>Fashion Content</h3><p class="sub">Talent-driven branded segments</p>
+    <p class="desc">“New Love’s Fashion Shoot” and “Please Dress Accordingly” are branded fashion segments made with Terminal X and TwentyFourSeven, combining interviews with New Love and Big Brother contestants with styled fashion moments.</p>
+    <a class="btn" href="https://13tv.co.il/item/entertainment/the-big-brother/branded-07/tfs/def7p-904760158/?pid=105940">View on Website</a>
+    <div class="vids two"><a class="vid v" data-yt="yUnoztcHp0g" href="https://www.youtube.com/shorts/yUnoztcHp0g" aria-label="Watch Fashion Content (vertical)"></a><a class="vid" data-yt="78CcKe0FO1A" href="https://www.youtube.com/watch?v=78CcKe0FO1A" aria-label="Watch Fashion Content"></a></div></article>
+  <article class="proj"><h3>“Big Brother” House Renovation</h3><p class="sub">Mini digital series with Romi Geyor</p>
+    <p class="desc">A light, behind-the-scenes series documenting the transformation of the Big Brother house by Matzlawi’s renovating team. Energetic pacing that turns production processes into accessible content.</p>
+    <a class="btn" href="https://13tv.co.il/entertainment/the-big-brother/branded-08/matzlawi">View on Website</a>
+    <div class="vids"><a class="vid" data-yt="aEogYdBJDjw" href="https://www.youtube.com/watch?v=aEogYdBJDjw" aria-label="Watch Big Brother House Renovation"></a></div></article>
+  <article class="proj"><h3>A Matchmaker’s SPA</h3><p class="sub">Skincare Segment</p>
+    <p class="desc">Branded social segment featuring Sara Pechter (“Vort”) during a facial treatment with KB Pure products, built around a calm, intimate interview in a lifestyle format.</p>
+    <a class="btn" href="https://www.instagram.com/reel/DSkNRAtjTFd/">View on Instagram</a>
+    <div class="vids"><a class="vid" data-yt="a9uviUt4Lq8" href="https://www.youtube.com/watch?v=a9uviUt4Lq8" aria-label="Watch A Matchmaker’s SPA"></a></div></article>
+</section>
+
+<section class="view cat" id="lifestyle">
+  <h2>Lifestyle &amp; Culture</h2><p class="lede">(Short-form, engaging, and entertaining content for Reshet 13 Digital)</p>
+  <article class="proj"><h3>A Tattoo of a Star</h3><p class="sub">Celebrity tattoo stories, visually driven</p>
+    <p class="desc">Short-form content featuring public figures sharing the stories behind their tattoos. Focused on storytelling through concise editing, balancing emotional beats with visual detail.</p>
+    <a class="btn" href="https://13tv.co.il/allshows/4162028/">View on Website</a>
+    <div class="vids"><a class="vid" data-yt="D4CImAqrJJY" href="https://www.youtube.com/watch?v=D4CImAqrJJY" aria-label="Watch A Tattoo of a Star"></a></div></article>
+  <article class="proj"><h3>Game of Chefs Under 100₪</h3><p class="sub">Chef-style dishes adapted for the home</p>
+    <p class="desc">A food mini-series for digital, with chef Golan Israeli recreating dishes from “Game of Chefs” in a budget-friendly format. Clear, rhythmic editing that makes the cooking easy to follow.</p>
+    <a class="btn" href="https://13tv.co.il/tags/up-to-100-shekels/?pid=904743658&amp;refc=904888907">View on Website</a>
+    <div class="vids four"><a class="vid" data-yt="KhCf9MlBs5g" href="https://www.youtube.com/watch?v=KhCf9MlBs5g" aria-label="Watch Game of Chefs 1"></a><a class="vid" data-yt="vu2u2IQEfC8" href="https://www.youtube.com/watch?v=vu2u2IQEfC8" aria-label="Watch Game of Chefs 2"></a><a class="vid" data-yt="j952aO-XjBc" href="https://www.youtube.com/watch?v=j952aO-XjBc" aria-label="Watch Game of Chefs 3"></a><a class="vid" data-yt="4FaXuBrae9Y" href="https://www.youtube.com/watch?v=4FaXuBrae9Y" aria-label="Watch Game of Chefs 4"></a></div></article>
+  <article class="proj"><h3>Bizarre Stories - Digital Shorts</h3><p class="sub">Short-form videos based on unusual, surreal real-life stories</p>
+    <p class="desc">Sharp pacing, humor, and hooks that land within seconds. This one covers the conspiracy theory that “Labubu” dolls are possessed.</p>
+    <a class="btn" href="https://13tv.co.il/item/from-the-web-2/articles/mi64d-904670718/">View on Website</a>
+    <div class="vids"><a class="vid" data-yt="9daxofJxv54" href="https://www.youtube.com/watch?v=9daxofJxv54" aria-label="Watch Bizarre Stories"></a></div></article>
+</section>
+
+<section class="view cat" id="concept">
+  <h2>Concept &amp; Editing Experiments</h2><p class="lede">(Concept-driven pieces focused on editing, sound, and creative storytelling)</p>
+  <article class="proj"><h3>Chocolate Commercial</h3><p class="sub">Sound-based Chocolate Ad Exercise</p>
+    <p class="desc">A man’s quiet moment in the park turns into an explosive battlefield after one bite of a chocolate bar with pop rocks.<br><b>Disclaimer:</b> This short film is a student-made exercise for a Sound Design class at Tel Aviv University. It is not an official commercial for Chocolad Para (Strauss-Elite).</p>
+    <div class="vids"><a class="vid" data-yt="B5f9T8VWHLI" href="https://www.youtube.com/watch?v=B5f9T8VWHLI" aria-label="Watch Chocolate Commercial"></a></div></article>
+  <article class="proj"><h3>“Jane The Virgin” Intro</h3><p class="sub">A TV Show Intro from Existing Footage</p>
+    <p class="desc">An original intro for a show that has none of its own, cut entirely from stock footage to capture its vibrant emotional roller coaster.</p>
+    <div class="vids"><a class="vid" data-yt="XEeW-uVznIk" href="https://www.youtube.com/watch?v=XEeW-uVznIk" aria-label="Watch Jane The Virgin Intro"></a></div></article>
+</section>
+
+<section class="view cat" id="narrative">
+  <h2>Narrative Films</h2><p class="lede">(Written, directed and edited short films)</p>
+  <article class="proj"><h3>Echo</h3><p class="sub">Short film made for a Cinematography course at Tel Aviv University</p>
+    <p class="desc">Amos, an investigator in a special unit for paranormal threats, interrogates a mysterious suspect named Echo. Psychological mind games build tension around manipulation and control.</p>
+    <div class="vids"><a class="vid" data-yt="xFzNPimWO8k" href="https://www.youtube.com/watch?v=xFzNPimWO8k" aria-label="Watch Echo"></a></div></article>
+  <article class="proj"><h3>His Best Friend</h3><p class="sub">Silent short film</p>
+    <p class="desc">A tender portrait of Tony, a devoted dog, through the highs and lows of his day, from the joy of his owner’s return to the quiet moments of waiting. Told with music and visuals alone.</p>
+    <div class="vids"><a class="vid" data-yt="gui6NLvg3Qg" href="https://www.youtube.com/watch?v=gui6NLvg3Qg" aria-label="Watch His Best Friend"></a></div></article>
+</section>
+
+<section class="view cat" id="documentary">
+  <h2>Documentary</h2><p class="lede">(Documentary storytelling focused on people and real-life moments)</p>
+  <article class="proj"><h3>Don’t Skip a Beat</h3><p class="sub">Short documentary</p>
+    <p class="desc">A day in the life of Skippy, a young drummer living alone in Tel Aviv. Made for the Video Film Basics course with Elite Zexer at the Steve Tisch School of Film and Television, Tel Aviv University.</p>
+    <div class="vids"><a class="vid" data-yt="ciN5VXWBgJA" href="https://www.youtube.com/watch?v=ciN5VXWBgJA" aria-label="Watch Don’t Skip a Beat"></a></div></article>
+  <article class="proj"><h3>One Year Apart</h3><p class="sub">Personal vlog</p>
+    <p class="desc">A non-verbal visual love letter to the Greek island of Karpathos, following a couple’s tranquil vacation. A playful, soothing soundtrack gives it an almost ad-like feel.</p>
+    <div class="vids"><a class="vid" data-yt="dQg0CFd51Eo" href="https://www.youtube.com/watch?v=dQg0CFd51Eo" aria-label="Watch One Year Apart"></a></div></article>
+</section>
+
+<section class="view about" id="about">
+  <div>
+    <p>Hey, I’m Ben, I’m a senior video editor with a passion for visual storytelling and a deep background in digital content and television. I graduated summa cum laude in Cinema and Television from Tel Aviv University, and I have led the digital video team at Reshet 13, where I had the chance to work on some of Israel’s biggest reality shows, including Survivor and Big Brother.</p>
+    <p>I bring a creative edge and technical finesse to every project, using tools like Avid Media Composer, Adobe Premiere Pro, and DaVinci Resolve, while consistently experimenting with AI tools to elevate the final product. I enjoy managing post-production workflows, working under pressure, and most of all – collaborating with good people to create content that really resonates.</p>
+    <p class="reach">You’re welcome to get in touch with me 👇<br><a href="mailto:benhavardi@gmail.com">benhavardi@gmail.com</a> | <a href="tel:+972546638855">0546638855</a></p>
+  </div>
+  <img src="assets/ben.jpg" alt="Ben Havardi">
+  <div class="resume"><a class="btn" href="https://drive.google.com/file/d/1DcZnVNHj-bBbywThqzoWjlLCZDDqs2JA/view?usp=sharing">Resume</a></div>
+</section>
+
+</main>
+<footer><button class="top" type="button" onclick="window.scrollTo(0,0)">↑ Back to Top</button></footer>
+
+<div hidden id="gifs"><img id="g-digital" alt="" src="assets/digital.gif"><img id="g-lifestyle" alt="" src="assets/lifestyle.gif"><img id="g-concept" alt="" src="assets/concept.gif"><img id="g-narrative" alt="" src="assets/narrative.gif"><img id="g-documentary" alt="" src="assets/documentary.gif"></div>
+<script>
+(function(){
+  var C={
+    digital:['Digital & Branded','Content created for Reshet 13 Digital in partnership with various brands'],
+    lifestyle:['Lifestyle & Culture','Short-form, engaging, and entertaining content for Reshet 13 Digital'],
+    concept:['Concept & Editing Experiments','Concept-driven pieces focused on editing, sound, and creative storytelling'],
+    narrative:['Narrative Films','Written, directed and edited short films'],
+    documentary:['Documentary','Documentary storytelling focused on people and real-life moments']
+  };
+  var MORE={digital:['lifestyle','documentary'],lifestyle:['concept','documentary'],concept:['digital','documentary'],narrative:['digital','lifestyle'],documentary:['narrative','concept']};
+  function esc(s){return s.replace(/&/g,'&amp;');}
+  function tile(k,full){
+    var im=document.getElementById('g-'+k)?'<img class="im" data-k="'+k+'" alt="'+esc(C[k][0])+'">':'<span class="im ph" role="img" aria-label="'+esc(C[k][0])+'"></span>';
+    return '<a class="tile" href="#'+k+'">'+im+'<span class="ov"><b>'+esc(C[k][0])+'</b>'+(full?'<small>'+esc(C[k][1])+'</small>':'')+'</span></a>';
+  }
+  document.getElementById('home').innerHTML=Object.keys(C).map(function(k){return tile(k,true);}).join('');
+  Object.keys(MORE).forEach(function(k){
+    var d=document.createElement('div');d.className='ymal';
+    d.innerHTML='<h4>You may also like</h4><div class="pair">'+MORE[k].map(function(m){return tile(m,false);}).join('')+'</div>';
+    document.getElementById(k).appendChild(d);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('img.im[data-k]'),function(el){el.src=document.getElementById('g-'+el.getAttribute('data-k')).src;});
+
+  var ids=['home','digital','lifestyle','concept','narrative','documentary','about'];
+  function show(){
+    var h=(location.hash||'').slice(1);
+    if(ids.indexOf(h)<0){h='home';}
+    ids.forEach(function(i){document.getElementById(i).classList.toggle('active',i===h);});
+    var links=document.querySelectorAll('.site nav a');
+    for(var k=0;k<links.length;k++){
+      if(links[k].getAttribute('href')==='#'+h){links[k].setAttribute('aria-current','page');}
+      else{links[k].removeAttribute('aria-current');}
+    }
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',show);
+  show();
+
+  var pairs=[];
+  document.addEventListener('securitypolicyviolation',function(ev){
+    if((ev.blockedURI||'').indexOf('youtube')<0){return;}
+    pairs.forEach(function(p){if(p[0].parentNode){p[1].target='_blank';p[1].rel='noopener';p[0].parentNode.replaceChild(p[1],p[0]);}});
+    pairs=[];
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('a.vid[data-yt]'),function(a){
+    var id=a.getAttribute('data-yt');
+    if(!id){return;}
+    var f=document.createElement('iframe');
+    f.className='vid'+(a.classList.contains('v')?' v':'');
+    f.src='https://www.youtube-nocookie.com/embed/'+id+'?rel=0';
+    f.title=a.getAttribute('aria-label')||'Video';
+    f.loading='lazy';
+    f.allow='accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen=true;
+    a.parentNode.replaceChild(f,a);
+    pairs.push([f,a]);
+  });
+
+  var logo=document.getElementById('logo'),ul=document.getElementById('ul');
+  if(ul&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var env=0,hov=false,ph=0,last=0,raf=0;
+    var draw=function(){
+      var a=7*env*Math.sin(ph),d='M0 6';
+      for(var x=0;x<=340;x+=5){d+=' L'+x+' '+(6-a*Math.sin(x/340*2*Math.PI)).toFixed(2);}
+      ul.setAttribute('d',d);
+    };
+    var tick=function(t){
+      var dt=Math.min(.05,(t-last)/1000);last=t;
+      env+=((hov?1:0)-env)*Math.min(1,dt*5);
+      ph+=dt*2*Math.PI/1.5;
+      draw();
+      if(!hov&&env<.02){ul.setAttribute('d','M0 6 L340 6');raf=0;ph=0;return;}
+      raf=requestAnimationFrame(tick);
+    };
+    var go=function(){hov=true;if(!raf){ph=0;last=performance.now();raf=requestAnimationFrame(tick);}};
+    var stop=function(){hov=false;};
+    logo.addEventListener('mouseenter',go);logo.addEventListener('mouseleave',stop);
+    logo.addEventListener('focus',go);logo.addEventListener('blur',stop);
+  }
+})();
+</script>
+</body>
+</html>
